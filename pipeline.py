@@ -14,8 +14,7 @@ def prepare_data(data):
    new_data = data.drop(columns=['gender','customerID','Partner'])
    return new_data
 
-def encode_data(data):
-   prepared_data=  prepare_data(data)
+def encode_data(prepared_data):
    Le = LabelEncoder()
    columns_list= ['Dependents', 'PhoneService', 'MultipleLines','Churn',
        'InternetService', 'OnlineSecurity', 'OnlineBackup', 'DeviceProtection',
@@ -49,13 +48,14 @@ def train_model(data, model):
 
 # Normalize
 def normalize_data(data):
-    new_data= pd.concat([data[['TotalCharges', 'SeniorCitizen', 'tenure', 'MonthlyCharges']], encode_data(data)], axis=1)
+    new_data= data.drop(columns=['Churn'])
     scaler= StandardScaler()
     normalized_data= scaler.fit_transform(new_data)
     return normalized_data
 
 data= pd.read_csv('data.csv')
-prepare_data(data)
-encode_data(data)
-split_data(data)
-print(train_model(data,LogisticRegression))
+prepared_data= prepare_data(data)
+encoded_data = encode_data(prepared_data)
+split_data(encoded_data)
+print(train_model(encoded_data,LogisticRegression))
+print(train_model(encoded_data,SVC))
