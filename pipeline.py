@@ -5,7 +5,6 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import SVC
-
 import pandas as pd
 import numpy as np
 def prepare_data(data):
@@ -27,7 +26,7 @@ def encode_data(prepared_data):
 # def split_data(data):
 #     X= data.
 def split_data(data):
-    encoded_data = encode_data(data)
+    # encoded_data = encode_data(data)
     X= encoded_data.drop(columns=['Churn'])
     y= encoded_data['Churn']
     X_train, X_test, y_train, y_test = train_test_split(
@@ -44,18 +43,32 @@ def train_model(data, model):
           md= model()
     md.fit(X_train, y_train)
     y_pred= md.predict(X_test)
-    return y_pred, y_test
+    return y_pred, y_test, X_test
 
 # Normalize
 def normalize_data(data):
-    new_data= data.drop(columns=['Churn'])
+    new_data= data[['TotalCharges','MonthlyCharges','tenure']]
+    print(new_data)
     scaler= StandardScaler()
     normalized_data= scaler.fit_transform(new_data)
-    return normalized_data
+    # normalized_data_array= pd.array([normalized_data])
+    normalized= pd.DataFrame(
+         data=normalized_data,
+         columns= ['TotalCharges','MonthlyCharges','tenure']
+    )
+    encoded = encode_data(data).drop(columns= ['TotalCharges','MonthlyCharges','tenure'])
+
+    final_data= pd.concat([normalized, encoded],axis=1)
+    return final_data
+
 
 data= pd.read_csv('data.csv')
 prepared_data= prepare_data(data)
 encoded_data = encode_data(prepared_data)
-split_data(encoded_data)
-print(train_model(encoded_data,LogisticRegression))
-print(train_model(encoded_data,SVC))
+splited_data1 = split_data(encoded_data)
+print(train_model(splited_data1,LogisticRegression))
+print(train_model(splited_data1,SVC))
+print(normalize_data(prepared_data))
+splited_data = split_data(normalize_data(prepared_data))
+print(splited_data)
+print(train_model(splited_data, LogisticRegression))
