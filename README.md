@@ -31,7 +31,7 @@ Grâce à une approche complète incluant le nettoyage des données, le prétrai
 
 ---
 
-## Structure du projet
+##🗂️ Structure du projet
  predire_le_churn_client/
       
        │── data.csv
@@ -47,7 +47,7 @@ Grâce à une approche complète incluant le nettoyage des données, le prétrai
        │── rapport.html
       
        │── .gitignore 
-## Installation et utilisation
+## 🚀 Installation et utilisation
 1. Cloner le projet:
    
       `git clone https://github.com/Maryemelb/predire_le_churn_client.git`
@@ -76,7 +76,7 @@ Grâce à une approche complète incluant le nettoyage des données, le prétrai
      pip install pandas numpy scikit-learn jupyter streamlit
 
 
-## Analyse exploratoire des données (EDA)
+##📊 Analyse exploratoire des données (EDA)
    **Colonnes catégorielles** : D’après le countplot, les variables gender et partner n’ont pas d’influence significative sur la variable cible Churn.
    Par conséquent, nous avons décidé de les supprimer afin de réduire la dimensionnalité du jeu de données et éviter d’introduire du bruit inutile dans le modèle.
   <img width="1280" height="720" alt="YouTube thumbnail ازرق عن التسويق الالكتروني" src="https://github.com/user-attachments/assets/b633b3ef-5e51-4ef0-b9b9-f682e25da80a" />
@@ -111,5 +111,25 @@ Grâce à une approche complète incluant le nettoyage des données, le prétrai
   
    Le score de la régression logistique est supérieur au F1-score du modèle SVC.
    Sur la base de ce résultat et de l’analyse des courbes, j’ai choisi d’appliquer la régression logistique.
+  ## Data Normalization
 
+La normalisation / standardisation est appliquée aux variables numériques pour s’assurer que toutes les caractéristiques sont sur la même échelle.
+
+Cette étape améliore la convergence et la performance des algorithmes comme Logistic Regression et SVC, qui sont sensibles à l’échelle des variables.
+
+Elle est mise en œuvre à l’aide de StandardScaler de sklearn ou d’autres méthodes similaires.
+
+**Metrics After Normalization**
+
+**Accurancy**: 0.7111426543647977
+
+**recall**: 0.7916666666666666
+
+**f1_score**: 0.5990147783251232
+
+   ## Unit Tests (test_pipeline.py)
+
+   Verify consistent dimensions between X and y after splitting.
+   ## 👥 Auteurs
+- Maryem Elbergui
    
